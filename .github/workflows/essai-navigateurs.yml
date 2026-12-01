@@ -1,0 +1,39 @@
+name: Essai navigateurs du projet fictif
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  navigateurs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/browser/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Installer Playwright
+        working-directory: tests/browser
+        run: npm ci
+      - name: Installer les trois navigateurs
+        working-directory: tests/browser
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Tester une copie neuve sur ordinateur et mobile
+        working-directory: tests/browser
+        run: npm test
+      - name: Conserver les résultats et captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: essai-navigateurs
+          path: tests/browser/test-results/
+          if-no-files-found: warn
+          retention-days: 7

@@ -1,0 +1,41 @@
+{
+  "name": "Atelier - tri de demandes fictives",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Lancer les cas fictifs",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{id:'D-001',nom:'Awa',objet:'Devis'}},{json:{id:'D-002',nom:'',objet:'Information'}},{json:{id:'D-001',nom:'Awa',objet:'Devis'}}];"
+      },
+      "id": "sample-events",
+      "name": "Trois demandes fictives",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const seen=new Set(); return $input.all().map(item=>{const d=item.json; const id=String(d.id??'').trim(); const nom=String(d.nom??'').trim(); const objet=String(d.objet??'').trim(); let statut; if(!id||!nom||!objet){statut='invalide';}else if(seen.has(id)){statut='doublon';}else{seen.add(id);statut='valide';} return {json:{id,statut,motif:statut==='invalide'?'Champ requis manquant':statut==='doublon'?'Identifiant répété dans ce lot':'Prêt pour revue'}};});"
+      },
+      "id": "classify-events",
+      "name": "Classer sans envoyer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 300]
+    }
+  ],
+  "connections": {
+    "Lancer les cas fictifs": {"main": [[{"node": "Trois demandes fictives", "type": "main", "index": 0}]]},
+    "Trois demandes fictives": {"main": [[{"node": "Classer sans envoyer", "type": "main", "index": 0}]]}
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "pinData": {},
+  "tags": []
+}

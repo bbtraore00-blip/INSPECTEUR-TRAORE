@@ -1,0 +1,29 @@
+name: Vérifier le framework
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Structure et exclusions
+        run: python scripts/verifier_framework.py
+      - name: Liens Markdown locaux
+        run: python scripts/verifier_liens.py
+      - name: Synchronisation des Skills
+        run: python scripts/synchroniser_skills.py
+      - name: Copie de projet et protections
+        run: python -m unittest discover -s tests -v

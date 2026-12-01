@@ -1,0 +1,46 @@
+name: Retour d'expérience
+description: Partager un essai du framework et aider à l'améliorer
+title: "[Retour] "
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Merci pour ton essai. Ce retour est public. N'inclus aucun mot de passe,
+        clé, donnée privée ou renseignement personnel.
+  - type: dropdown
+    id: type_projet
+    attributes:
+      label: Quel type de projet as-tu essayé ?
+      options:
+        - Site ou application web
+        - Application privée ou outil interne
+        - Automatisation
+        - Reprise d'un projet existant
+        - Autre
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Comment s'est passé le démarrage ?
+      options:
+        - J'ai pu commencer sans aide
+        - J'ai avancé avec de l'aide
+        - Je suis resté bloqué
+    validations:
+      required: true
+  - type: textarea
+    id: etape
+    attributes:
+      label: Où en es-tu et qu'as-tu essayé ?
+      description: Décris l'étape, sans coller de contenu privé ni de secret.
+      placeholder: J'ai ouvert le README, puis...
+    validations:
+      required: true
+  - type: textarea
+    id: amelioration
+    attributes:
+      label: Qu'est-ce qui était clair ou devrait être amélioré ?
+      description: Un exemple précis aide beaucoup.
+    validations:
+      required: true
